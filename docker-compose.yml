@@ -23,8 +23,32 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
+  app:
+    build: ./app
+    networks:
+      - private
+      - public
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: novacart
+      POSTGRES_USER: novacart
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    
+  proxy:
+    build: ./proxy
+    networks:
+      - public
+    depends_on:
+      - app
+
 volumes:
   db_data:
 networks:
   public:
   private:
+
