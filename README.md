@@ -12,6 +12,30 @@ Nginx reçoit les requêtes sur le port `8080` et les transmet à Express sur le
 
 En développement, l’application reçoit le mot de passe de la base depuis `.env`. En production, Docker Compose fournit le mot de passe dans un fichier secret ignoré par Git.
 
+## Prérequis
+
+Pour exécuter NovaCart, il faut disposer de :
+
+- Docker Engine ou Docker Desktop
+- Docker Compose
+- Git pour récupérer le projet
+- Un terminal pour exécuter les commandes
+- curl pour tester les routes de l'API
+
+Vérifier que Docker et Docker Compose sont installés :
+
+```bash
+docker --version
+docker compose version
+```
+
+Cloner le projet :
+
+```bash
+git clone https://github.com/amelbdj/novaCart.git
+cd novaCart
+```
+
 ## Lancer le projet en production
 
 Depuis le dossier `novaCart`, exécuter :
@@ -129,7 +153,9 @@ Les tests manuels ont confirmé :
 - La création et l'invalidation du cache Redis.
 - Le fonctionnement de l'application avec une configuration de production isolée.
 
-``` mermaid 
+## Schéma d'architecture
+
+``` mermaid
 flowchart TD
     U[Utilisateur] --> P[Nginx - proxy]
     P -->|Réseau public| A[Node.js Express - app]
@@ -137,3 +163,7 @@ flowchart TD
     A -->|Réseau privé| R[(Redis - cache)]
     D --> V[(Volume db_data)]
 ```
+
+### Résultat de l'exécution
+
+![Résultat du script test.sh](docs/test-sh.png)
