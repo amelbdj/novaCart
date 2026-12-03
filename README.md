@@ -12,6 +12,25 @@ Nginx reçoit les requêtes sur le port `8080` et les transmet à Express sur le
 
 En développement, l’application reçoit le mot de passe de la base depuis `.env`. En production, Docker Compose fournit le mot de passe dans un fichier secret ignoré par Git.
 
+## Lancer le projet en production
+
+Depuis le dossier `novaCart`, exécuter :
+
+```bash
+cp .env.example .env
+mkdir -p secrets
+```
+
+Choisir un mot de passe dans `.env`, puis créer `secrets/db_password.txt`. Dans ce fichier, écrire uniquement le même mot de passe, sur une ligne, sans `POSTGRES_PASSWORD=`.
+
+Si PostgreSQL a déjà été lancé, utiliser le mot de passe actuel de la base.
+
+Démarrer les conteneurs :
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
 ## Vérification
 
 Une fois le projet lancé en production, exécuter :
