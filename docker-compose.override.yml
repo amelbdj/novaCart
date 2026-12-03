@@ -1,7 +1,9 @@
 services:
   app:
-    volumes:
-      - ./app:/app
     environment:
       NODE_ENV: development
-      command: npm run dev
+    volumes:
+      - ./app/src:/app/src
+  proxy:
+    ports:
+      - "8080:80"
