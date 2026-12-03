@@ -1,10 +1,18 @@
 const { Pool } = require("pg");
+const filePass = require("node:fs");
+
+let password = process.env.POSTGRES_PASSWORD;
+const passwordFilePath = process.env.POSTGRES_PASSWORD_FILE;
+
+if (passwordFilePath) {
+  password = filePass.readFileSync(passwordFilePath, "utf8").trimEnd();
+}
 
 const pool = new Pool({
   host: process.env.POSTGRES_HOST || "db",
   port: 5432,
   user: process.env.POSTGRES_USER,
-  password: process.env.POSTGRES_PASSWORD,
+  password: password,
   database: process.env.POSTGRES_DB,
 });
 
